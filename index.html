@@ -34,8 +34,9 @@ html{scroll-behavior:smooth;}
     --gold-topbar: #f5c842;
     --amber-topbar: #e0ac2c;
     font-family: 'DM Sans', 'Segoe UI', system-ui, sans-serif;
-    background: var(--bg-topbar);
-    border-bottom: 1px solid var(--border-topbar);
+    background: rgba(20,23,32,.3);
+    border-bottom: 1px solid rgba(255,255,255,.14);
+    box-shadow: 0 4px 16px -8px rgba(0,0,0,0.4), inset 0 -1px 0 rgba(255,255,255,.05);
     height: 52px;
     display: flex;
     align-items: center;
@@ -45,6 +46,8 @@ html{scroll-behavior:smooth;}
     position: sticky;
     top: 0;
     z-index: 200;
+    backdrop-filter: blur(8px) saturate(200%);
+    -webkit-backdrop-filter: blur(8px) saturate(200%);
 }
 body.light .hub-topbar {
     --bg-topbar: #ffffff;
@@ -54,6 +57,11 @@ body.light .hub-topbar {
     --text3-topbar: #8a90a8;
     --gold-topbar: #b8860b;
     --amber-topbar: #c47d00;
+    background: #ffffff;
+    border-bottom: 1px solid #d4d8e2;
+    box-shadow: none;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
 }
 .hub-topbar-left, .hub-topbar-right { display:flex; align-items:center; gap:8px; flex-shrink:0; }
 .hub-topbar-center { position:absolute; left:50%; transform:translateX(-50%); white-space:nowrap; pointer-events:none; }
@@ -79,7 +87,7 @@ body.light .hub-topbar {
 }
 /* ==================== FIM TOPBAR ==================== */
 
-:root{--bg:#0B0E1A;--bg-card:#0F1322;--bg-card2:#151929;--bg-card3:#1C2235;--bd:#252B40;--bd2:#2E3555;--tx:#E5E9F0;--tx2:#8E9AAF;--tx3:#55627A;--gold:#C5A059;--gold2:#DDB96A;}
+:root{--bg:#07080B;--bg-card:#0D0F14;--bg-card2:#12151C;--bg-card3:#171B26;--bd:#252B40;--bd2:#2E3555;--tx:#F5F6F8;--tx2:#9CA1AC;--tx3:#767C8A;--gold:#C5A059;--gold2:#DDB96A;}
 body.light{--bg:#F0F2F8;--bg-card:#FFFFFF;--bg-card2:#F5F7FC;--bg-card3:#EAECF5;--bd:#D4D8E8;--bd2:#C0C6D8;--tx:#1A1E2B;--tx2:#4A5068;--tx3:#8890A8;--gold:#9A7530;--gold2:#B8920A;}
 body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--tx);min-height:100vh;transition:background .2s,color .2s;}
 
@@ -121,8 +129,8 @@ body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--tx);min-h
 .search-label{font-size:.72rem;color:var(--tx3);text-transform:uppercase;letter-spacing:.1em;white-space:nowrap;}
 .search-input{flex:1;min-width:160px;background:var(--bg-card3);border:1px solid var(--bd);border-radius:10px;padding:10px 16px;color:var(--tx);font-family:'DM Mono',monospace;font-size:.9rem;outline:none;transition:border-color .2s;}
 .search-input:focus{border-color:var(--gold);}
-.btn-compare{background:var(--gold);color:#000;border:none;border-radius:10px;padding:10px 22px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.82rem;cursor:pointer;transition:background .15s;white-space:nowrap;}
-.btn-compare:hover{background:var(--gold2);}
+.btn-compare{background:rgba(197,160,89,.12);color:var(--gold);border:1px solid rgba(197,160,89,.45);border-radius:10px;padding:10px 22px;font-family:'DM Sans',sans-serif;font-weight:700;font-size:.82rem;cursor:pointer;transition:all .15s;white-space:nowrap;}
+.btn-compare:hover{background:rgba(197,160,89,.2);border-color:rgba(197,160,89,.7);}
 .btn-compare:disabled{opacity:.35;cursor:not-allowed;}
 
 /* ── CLIENT LIST ── */
@@ -309,8 +317,8 @@ body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--tx);min-h
 .modal-btn{border-radius:10px;padding:9px 18px;font-family:'DM Sans',sans-serif;font-weight:600;font-size:.82rem;cursor:pointer;border:1px solid var(--bd);transition:all .15s;}
 .modal-btn.cancel{background:transparent;color:var(--tx3);}
 .modal-btn.cancel:hover{border-color:var(--tx3);color:var(--tx);}
-.modal-btn.confirm{background:var(--gold);color:#000;border-color:var(--gold);}
-.modal-btn.confirm:hover{background:var(--gold2);}
+.modal-btn.confirm{background:rgba(197,160,89,.12);color:var(--gold);border-color:rgba(197,160,89,.45);}
+.modal-btn.confirm:hover{background:rgba(197,160,89,.2);border-color:rgba(197,160,89,.7);}
 .modal-btn.confirm:disabled{opacity:.4;cursor:not-allowed;}
 .modal-dropzone{border:1.5px dashed var(--bd);border-radius:12px;padding:1.5rem 1rem;text-align:center;cursor:pointer;transition:all .15s;margin-bottom:1rem;position:relative;font-size:.82rem;color:var(--tx3);}
 .modal-dropzone:hover,.modal-dropzone.drag{border-color:var(--gold);background:rgba(197,160,89,.06);color:var(--tx);}
@@ -379,7 +387,7 @@ body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--tx);min-h
         <span class="st idle">Aguardando base salva…</span>
       </div>
       <div class="drop-zone" id="dzBase" title="Restrito · requer senha para atualizar a base salva">
-        <span class="dz-label"><strong>🔒 Atualizar base</strong></span>
+        <span class="dz-label"><strong><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="vertical-align:-2px;margin-right:2px;"><rect x="4" y="11" width="16" height="9" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Atualizar base</strong></span>
       </div>
     </div>
 
@@ -388,7 +396,7 @@ body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--tx);min-h
   <!-- Modal: senha admin -->
   <div class="modal-overlay hidden" id="modalSenha">
       <div class="modal-box" role="dialog" aria-modal="true">
-          <div class="modal-title">🔒 Atualizar Base de Referência</div>
+          <div class="modal-title"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:4px;"><rect x="4" y="11" width="16" height="9" rx="2"></rect><path d="M8 11V7a4 4 0 0 1 8 0v4"></path></svg>Atualizar Base de Referência</div>
           <div class="modal-sub">Esta área é restrita. Insira a senha para continuar.</div>
           <div class="modal-err" id="modalSenhaErr">Senha incorreta. Tente novamente.</div>
           <div class="modal-input-wrap">
@@ -407,7 +415,7 @@ body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--tx);min-h
   <!-- Modal: upload de nova base (após senha correta) -->
   <div class="modal-overlay hidden" id="modalUploadBase">
       <div class="modal-box" role="dialog" aria-modal="true">
-          <div class="modal-title">📋 Nova Base de Referência</div>
+          <div class="modal-title">Nova Base de Referência</div>
           <div class="modal-sub">Selecione o Excel do comitê com as abas <strong>Crédito Bancário</strong> e <strong>Crédito Privado</strong>.</div>
           <div class="modal-dropzone" id="dzBaseModal">
               <input type="file" id="fileBaseModal" accept=".xlsx,.xls">
@@ -416,7 +424,7 @@ body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--tx);min-h
           <div id="stBaseModal" style="margin-bottom:1rem;"></div>
           <div class="modal-actions">
               <button type="button" class="modal-btn cancel" id="modalBaseFechar">Fechar</button>
-              <button type="button" class="modal-btn confirm" id="modalBaseSalvar" disabled>💾 Salvar e gerar HTML</button>
+              <button type="button" class="modal-btn confirm" id="modalBaseSalvar" disabled>Salvar e gerar HTML</button>
           </div>
       </div>
   </div>
@@ -434,7 +442,7 @@ body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--tx);min-h
     <div class="sec">Busca por Emissor</div>
     <div class="issuer-filter-wrap">
       <div class="issuer-filter-header">
-        <span class="issuer-filter-label">🔍 Emissor</span>
+        <span class="issuer-filter-label">Emissor</span>
         <div class="issuer-search-box">
           <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
           <input type="text" id="issuerSearch" placeholder="Digite o nome do emissor (ex: BTG, XP, Bradesco…)" autocomplete="off">
@@ -461,14 +469,14 @@ body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--tx);min-h
         <button class="sort-btn" data-sort="count">Por posições</button>
       </div>
       <div class="asset-type-filter">
-        <button class="sort-btn" id="assetTypeToggle">📊 Tipos de Ativos ▼</button>
+        <button class="sort-btn" id="assetTypeToggle">Tipos de Ativos ▼</button>
         <div class="asset-type-dropdown" id="assetTypeDropdown"></div>
       </div>
       <div class="alert-filter-btns">
         <button class="alert-filter-btn" id="filterAprov"   data-alert="aprovado">✓ Aprovados</button>
         <button class="alert-filter-btn" id="filterReprov"  data-alert="reprovado">⚠ Reprovados</button>
         <button class="alert-filter-btn" id="filterSemCob"  data-alert="semCobertura">⚠ Sem Cobertura</button>
-        <button class="alert-filter-btn" id="filterConc"    data-alert="concentracao">📊 Conc. &gt;5%</button>
+        <button class="alert-filter-btn" id="filterConc"    data-alert="concentracao">Conc. &gt;5%</button>
       </div>
       <span class="clients-stats" id="clientsStats"></span>
     </div>
@@ -524,7 +532,7 @@ body{background:var(--bg);font-family:'DM Sans',sans-serif;color:var(--tx);min-h
   <div id="resultSection">
     <div class="result-panel">
       <div class="empty">
-        <div class="empty-icon">🔍</div>
+        <div class="empty-icon"><svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
         <div class="empty-text">Carregue os dois arquivos e selecione um cliente<br>para iniciar a comparação.</div>
       </div>
     </div>
@@ -565,7 +573,7 @@ document.getElementById('hubBackBtn').addEventListener('click', () => {
   if (window.self !== window.top) {
     window.parent.postMessage({ action:'hubNavigate', target:'home' }, '*');
   } else {
-    window.location.href = "https://pabloads2020-lang.github.io/Dashboard-Ferramentas-Integradas/";
+    window.location.href = "https://pabloads2020-lang.github.io/Dashboard-Ferramentas-Integradas/dashboard.html";
   }
 });
 document.getElementById('hubNewTabBtn').addEventListener('click', () => {
@@ -643,7 +651,7 @@ function clearFile(statusElId) {
     document.getElementById('resultSection').innerHTML = `
       <div class="result-panel">
         <div class="empty">
-          <div class="empty-icon">🔍</div>
+          <div class="empty-icon"><svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
           <div class="empty-text">Carregue os dois arquivos e selecione um cliente<br>para iniciar a comparação.</div>
         </div>
       </div>`;
@@ -721,15 +729,15 @@ function tipoDoEmissor(emissor) {
 // ─────────────────────────────────────────────────────────────────
 bindUpload('dzPosicoes','filePosicoes', file => {
   readXlsx(file, (wb, err) => {
-    if(err) { setStatus('statusPosicoes','err','❌ '+err); markDropZone('dzPosicoes',false); return; }
+    if(err) { setStatus('statusPosicoes','err','✗ '+err); markDropZone('dzPosicoes',false); return; }
 
     const sheetName = wb.SheetNames.find(s => s.toLowerCase().includes('posi'));
     if (!sheetName) {
-      setStatus('statusPosicoes','err','❌ Aba "Posições" não encontrada');
+      setStatus('statusPosicoes','err','✗ Aba "Posições" não encontrada');
       return;
     }
     const rows = XLSX.utils.sheet_to_json(wb.Sheets[sheetName], {defval:''});
-    if (!rows.length) { setStatus('statusPosicoes','err','❌ Arquivo vazio'); return; }
+    if (!rows.length) { setStatus('statusPosicoes','err','✗ Arquivo vazio'); return; }
 
     dadosPosicoes = rows.map(r => {
       const k = Object.keys(r);
@@ -886,12 +894,12 @@ document.getElementById('modalBaseSalvar').addEventListener('click', () => {
   function handleFile(file) {
     readXlsx(file, (wb, err) => {
       if (err) {
-        document.getElementById('stBaseModal').innerHTML = `<span class="st err">❌ ${err}</span>`;
+        document.getElementById('stBaseModal').innerHTML = `<span class="st err">✗ ${err}</span>`;
         return;
       }
       const result = parseBaseWorkbook(wb);
       if (result.error) {
-        document.getElementById('stBaseModal').innerHTML = `<span class="st err">❌ ${result.error}</span>`;
+        document.getElementById('stBaseModal').innerHTML = `<span class="st err">✗ ${result.error}</span>`;
         return;
       }
       pendingBaseData = result.rows;
@@ -1018,7 +1026,7 @@ function toggleAssetType(type) {
   if (selectedAssetTypes.includes(type)) selectedAssetTypes = selectedAssetTypes.filter(t => t !== type);
   else selectedAssetTypes.push(type);
   const toggleBtn = document.getElementById('assetTypeToggle');
-  toggleBtn.textContent = selectedAssetTypes.length ? `📊 Tipos (${selectedAssetTypes.length}) ▼` : '📊 Tipos de Ativos ▼';
+  toggleBtn.textContent = selectedAssetTypes.length ? `Tipos (${selectedAssetTypes.length}) ▼` : 'Tipos de Ativos ▼';
   renderClientsList();
 }
 
@@ -1190,7 +1198,7 @@ function loadCadastro(file) {
     const label  = document.getElementById('stCadastroLabel');
     const dzEl   = document.getElementById('dzCadastro');
     const cardEl = document.getElementById('cardCadastro');
-    if (err) { label.className='st err'; label.textContent='❌ Erro ao ler arquivo'; return; }
+    if (err) { label.className='st err'; label.textContent='✗ Erro ao ler arquivo'; return; }
     const rows = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]], {defval:''});
     clientNames = {};
     let found = 0;
@@ -1211,7 +1219,7 @@ function loadCadastro(file) {
       if(dadosPosicoes.length && dadosBase.length) renderRestricoes();
       buildClienteDatalist();
     } else {
-      label.className='st err'; label.textContent='❌ Colunas não reconhecidas';
+      label.className='st err'; label.textContent='✗ Colunas não reconhecidas';
     }
   });
 }
@@ -1429,7 +1437,7 @@ function comparar() {
     document.getElementById('resultSection').innerHTML = `
       <div class="result-panel">
         <div class="empty">
-          <div class="empty-icon">🔎</div>
+          <div class="empty-icon"><svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
           <div class="empty-text">Mais de um cliente encontrado para "<strong>${esc(rawQuery)}</strong>":<br>${opcoes}<br><br>Digite o código ou o nome completo para especificar.</div>
         </div>
       </div>`;
@@ -1446,7 +1454,7 @@ function comparar() {
     document.getElementById('resultSection').innerHTML = `
       <div class="result-panel">
         <div class="empty">
-          <div class="empty-icon">😕</div>
+          <div class="empty-icon"><svg width="36" height="36" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M16 16s-1.5-2-4-2-4 2-4 2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg></div>
           <div class="empty-text">Nenhuma posição encontrada para o cliente <strong>${esc(clientId)}</strong>.<br>Verifique o código e tente novamente.</div>
         </div>
       </div>`;
